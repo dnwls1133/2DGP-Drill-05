@@ -1,33 +1,53 @@
 from pico2d import *
 
+width = 1080
+height = 1024
+open_canvas(width,height)
 
-def run_animation():
-    pass
+
+
+
+def run_animation(name:str):
+    global frame
+    global character
+    global width, height
+    clear_canvas()
+    TUK_bg.draw(width // 2, height // 2)
+    character = load_image(f"{name}.png")  # name 파라미터 사용하도록 수정
+    size = frame_info[name][1]
+    max_frame_size = frame_info[name][0]
+    if flip:
+        character.clip_composite_draw(frame * size, 0, size, size, 0, 0, g_x, g_y, 'h')
+    else:
+        character.clip_draw(frame * size, 0, size, size, g_x, g_y, 200, 200)
+    frame = (frame + 1) % max_frame_size
+    update_canvas()
 
 
 def handle_events():
-    pass
+   pass
+
+
 frame_info = {
-    'idle' : (4,128),
-    'walk' : (10,128)
+    'Idle' : (4,128),
+    'Walk' : (10,128)
 }
 
 TUK_bg = load_image('TUK_GROUND.png')
-character = load_image('idle.png')
-width = TUK_bg.width
-height = TUK_bg.height
+character = load_image('Idle.png')
+
 g_x = width // 2
 g_y = height // 2
 frame = 0
-
+ani_name = 'Idle'
 
 running = True
+flip = False
 
-
-
-open_canvas()
 
 while running:
-    run_animation()
+    run_animation(ani_name)
     handle_events()
-    pass
+
+
+close_canvas()
