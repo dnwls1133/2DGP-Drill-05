@@ -25,14 +25,41 @@ def run_animation(name:str):
 
 
 def handle_events():
-    global running
+    global running,x_dir,y_dir
+    global flip
+    global ani_name
     events = get_events()
     for event in events:
         if event.type == SDL_QUIT:
             running = False
         elif event.type == SDL_KEYDOWN:
-            if event.key == SDLK_ESCAPE:
+            if event.key == SDLK_RIGHT:
+                x_dir += 1
+                flip = False
+            elif event.key == SDLK_LEFT:
+                x_dir -= 1
+                flip = True
+            elif event.key == SDLK_UP:
+                y_dir += 1
+            elif event.key == SDLK_DOWN:
+                y_dir -= 1
+            elif event.key == SDLK_ESCAPE:
                 running = False
+            if x_dir != 0 or y_dir != 0:
+                ani_name = 'Walk'
+        elif event.type == SDL_KEYUP:
+            if event.key == SDLK_RIGHT:
+                x_dir -= 1
+            elif event.key == SDLK_LEFT:
+                x_dir += 1
+            elif event.key == SDLK_UP:
+                y_dir -= 1
+            elif event.key == SDLK_DOWN:
+                y_dir += 1
+            if x_dir == 0 and y_dir == 0:
+                ani_name = 'Idle'
+
+
 
 
 
