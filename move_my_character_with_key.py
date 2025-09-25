@@ -17,7 +17,7 @@ def run_animation(name:str):
     size = frame_info[name][1]
     max_frame_size = frame_info[name][0]
     if flip:
-        character.clip_composite_draw(frame * size, 0, size, size, 0, 0, g_x, g_y, 'h')
+        character.clip_composite_draw(frame * size, 0, size, size, 0, 'h', g_x, g_y, 200, 200)
     else:
         character.clip_draw(frame * size, 0, size, size, g_x, g_y, 200, 200)
     frame = (frame + 1) % max_frame_size
@@ -25,7 +25,16 @@ def run_animation(name:str):
 
 
 def handle_events():
-   pass
+    global running
+    events = get_events()
+    for event in events:
+        if event.type == SDL_QUIT:
+            running = False
+        elif event.type == SDL_KEYDOWN:
+            if event.key == SDLK_ESCAPE:
+                running = False
+
+
 
 
 frame_info = {
@@ -48,6 +57,6 @@ flip = False
 while running:
     run_animation(ani_name)
     handle_events()
-
+    delay(0.05)
 
 close_canvas()
