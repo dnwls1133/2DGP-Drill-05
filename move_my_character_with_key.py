@@ -28,6 +28,7 @@ def handle_events():
     global running,x_dir,y_dir
     global flip
     global ani_name
+    global frame
     events = get_events()
     for event in events:
         if event.type == SDL_QUIT:
@@ -50,14 +51,19 @@ def handle_events():
         elif event.type == SDL_KEYUP:
             if event.key == SDLK_RIGHT:
                 x_dir -= 1
+                if x_dir != 0:
+                    flip = True
             elif event.key == SDLK_LEFT:
                 x_dir += 1
+                if x_dir != 0:
+                    flip = False
             elif event.key == SDLK_UP:
                 y_dir -= 1
             elif event.key == SDLK_DOWN:
                 y_dir += 1
             if x_dir == 0 and y_dir == 0:
                 ani_name = 'Idle'
+                frame = 0
 
 
 
