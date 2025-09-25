@@ -1,7 +1,7 @@
 from pico2d import *
 
 width = 1080
-height = 1024
+height = 720
 open_canvas(width,height)
 
 
@@ -12,8 +12,8 @@ def run_animation(name:str):
     global character
     global width, height
     clear_canvas()
-    TUK_bg.draw(width // 2, height // 2)
-    character = load_image(f"{name}.png")  # name 파라미터 사용하도록 수정
+    TUK_bg.draw(width // 2, height // 2, width, height)
+    character = load_image(f"{name}.png")
     size = frame_info[name][1]
     max_frame_size = frame_info[name][0]
     if flip:
@@ -94,7 +94,11 @@ while running:
     run_animation(ani_name)
     handle_events()
     g_x += x_dir *5
+    if (g_x < 20 or g_x >width -20):
+        g_x -= x_dir * 5
     g_y += y_dir *5
+    if (g_y < 100 or g_y > height -15):
+        g_y -= y_dir * 5
     delay(0.05)
 
 close_canvas()
