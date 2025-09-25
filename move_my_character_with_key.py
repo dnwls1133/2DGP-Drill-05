@@ -47,6 +47,9 @@ character = load_image('Idle.png')
 
 g_x = width // 2
 g_y = height // 2
+x_dir = 0
+y_dir = 0
+
 frame = 0
 ani_name = 'Idle'
 
@@ -57,6 +60,8 @@ flip = False
 while running:
     run_animation(ani_name)
     handle_events()
+    g_x += x_dir *5
+    g_y += y_dir *5
     delay(0.05)
 
 close_canvas()
